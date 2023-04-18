@@ -6,6 +6,7 @@
 ##
 
 SRC	=	src/Main.cpp \
+		src/Vector.cpp \
 
 OBJ	=	$(SRC:.cpp=.o)
 

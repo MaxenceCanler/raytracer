@@ -3,10 +3,21 @@
 //
 
 #include "Main.hpp"
+#include "Vector.hpp"
 
-int main(int ac, char **av)
-{
-    std::cout << "eeee" << std::endl;
-    if (ac == 2)
-        std::cout << av[1] << std::endl; 
+int main() {
+    // Create a point and a vector
+    Math::Point3D origin(0, 0, 0);
+    Math::Vector3D direction(1, 0, 0);
+
+    // Compute the endpoint of the vector
+    Math::Point3D endpoint = origin + direction * 2.0;
+
+    endpoint.print();
+    // Print the results
+    std::cout << "Endpoint: (" << endpoint.x << ", " << endpoint.y << ", " << endpoint.z << ")\n";
+    std::cout << "Vector length: " << direction.length() << "\n";
+    std::cout << "Dot product: " << direction.dot(Math::Vector3D(0, 1, 0)) << "\n";
+
+    return 0;
 }
