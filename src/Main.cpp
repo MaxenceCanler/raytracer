@@ -4,20 +4,28 @@
 
 #include "Main.hpp"
 #include "Vector.hpp"
+#include "Raytracer.hpp"
 
 int main() {
-    // Create a point and a vector
-    Math::Point3D origin(0, 0, 0);
-    Math::Vector3D direction(1, 0, 0);
+    // Create a sphere with center at (0, 0, 0) and radius 1
+    RayTracer::Point3D center(0, 0, 0);
+    double radius = 1;
+    RayTracer::Sphere sphere(center, radius);
 
-    // Compute the endpoint of the vector
-    Math::Point3D endpoint = origin + direction * 2.0;
+    // Create a ray with origin at (0, 0, -5) and direction (0, 0, 1)
+    RayTracer::Point3D origin(0, 0, -5);
+    RayTracer::Vector3D direction(0, 0, 1);
+    RayTracer::Ray ray(origin, direction);
 
-    endpoint.print();
-    // Print the results
-    std::cout << "Endpoint: (" << endpoint.x << ", " << endpoint.y << ", " << endpoint.z << ")\n";
-    std::cout << "Vector length: " << direction.length() << "\n";
-    std::cout << "Dot product: " << direction.dot(Math::Vector3D(0, 1, 0)) << "\n";
+    // Check if the ray intersects the sphere
+    bool hit = sphere.hits(ray);
+    if (hit) {
+        // The ray intersects the sphere
+        // Do something...
+    } else {
+        // The ray does not intersect the sphere
+        // Do something else...
+    }
 
     return 0;
 }

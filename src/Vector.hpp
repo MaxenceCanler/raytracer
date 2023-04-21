@@ -83,20 +83,6 @@ namespace Math {
             std::cout << "(" << x << ", " << y << ", " << z << ")\n";
         }
     };
-
-    class Ray {
-    public:
-        Math::Point3D origin;
-        Math::Vector3D direction;
-
-        Ray() = default;
-        Ray(const Math::Point3D& origin, const Math::Vector3D& direction)
-                : origin(origin), direction(direction) {}
-        Ray(const Ray&) = default;
-        Ray(Ray&&) noexcept = default;
-        Ray& operator=(const Ray&) = default;
-        Ray& operator=(Ray&&) noexcept = default;
-    };
 }
 
 #endif // !VECTOR_HPP
