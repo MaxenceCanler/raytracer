@@ -10,8 +10,8 @@
 #include "../Camera/Camera.hpp"
 #include "../Primitive/Shape.hpp"
 #include "Scene.hpp"
-#include "../Lights/DirectionalLight.hpp"
-#include "../Lights/PointLight.hpp"
+#include "../Light/DirectionalLight.hpp"
+#include "../Light/PointLight.hpp"
 #include "Color.hpp"
 #include <SFML/Graphics.hpp>
 

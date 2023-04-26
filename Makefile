@@ -1,42 +1,42 @@
 ##
 ## EPITECH PROJECT, 2023
-## B-OOP-400-LIL-4-1-bsraytracer-victor.braun
+## Makefile
 ## File description:
 ## Makefile
 ##
 
-SRC     =	main.cpp	\
-			Vector2D.cpp \
-			Vector3D.cpp \
-			RayTracer.cpp \
-			Camera.cpp \
-			Scene.cpp \
-			Shape.cpp \
-			DirectionalLight.cpp \
-			Color.cpp \
-			Intersection.cpp \
-			PointLight.cpp \
+SRC	=	src/Core/Main.cpp \
+		src/Core/Color.cpp \
+		src/Core/Intersection.cpp \
+		src/Core/Scene.cpp \
+		src/Core/Vector3D.cpp \
+		src/Core/Vector2D.cpp \
+		src/Core/RayTracer.cpp \
+		src/Camera/Camera.cpp \
+		src/Light/PointLight.cpp \
+		src/Light/DirectionalLight.cpp \
+		src/Primitive/Shape.cpp \
+#		src/Core/Material.cpp \
+#		src/Primitive/Cone.cpp \
 
-OBJ     =	$(SRC:.cpp=.o)
+OBJ	=	$(SRC:.cpp=.o)
 
-NAME    =   raytracer
+NAME = 	raytracer
 
-LDLIBS = -lsfml-graphics -lsfml-window -lsfml-system
+CXXFLAGS = -Wall -Wextra
 
-CFLAGS = -g -std=c++20 -Wall -Wextra -Werror
+all: 	build
 
-all:    $(NAME)
+build:     $(OBJ)
+	g++ -o $(NAME) $(OBJ) $(CXXFLAGS) -lsfml-graphics -lsfml-window -lsfml-system
 
-$(NAME):    $(OBJ)
-			g++ -o $(NAME) $(OBJ) $(LDLIBS)
+%.o: %.cpp
+	g++ $(CXXFLAGS) -c $< -o $@
 
-clean :
-	        rm -f $(OBJ)
+clean:
+	rm -f $(OBJ)
 
-fclean :	 clean
-			rm -f $(NAME)
+fclean:	clean
+	rm -f $(NAME)
 
-re : 		fclean all
-
-debug:  	$(OBJ)
-			g++ -g -o $(NAME) $(OBJ) $(LDLIBS)
+re:	fclean all
