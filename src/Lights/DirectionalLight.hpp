@@ -5,9 +5,9 @@
 #ifndef B_OOP_400_LIL_4_1_BSRAYTRACER_VICTOR_BRAUN_DIRECTIONALLIGHT_HPP
     #define B_OOP_400_LIL_4_1_BSRAYTRACER_VICTOR_BRAUN_DIRECTIONALLIGHT_HPP
 
-#include "ILight.hpp"
-#include "Vector3D.hpp"
-#include "RayTracer.hpp"
+#include "../Interface/ILight.hpp"
+#include "../Core/Vector3D.hpp"
+#include "../Core/RayTracer.hpp"
 #include <SFML/Graphics.hpp>
 
 class DirectionalLight : public ILight {

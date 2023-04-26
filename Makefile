@@ -19,7 +19,7 @@ SRC     =	main.cpp	\
 
 OBJ     =	$(SRC:.cpp=.o)
 
-NAME    =   bsraytracer
+NAME    =   raytracer
 
 LDLIBS = -lsfml-graphics -lsfml-window -lsfml-system
 

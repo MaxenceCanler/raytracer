@@ -7,9 +7,9 @@
 
 #ifndef Camera_HPP_
     #define Camera_HPP_
-#include "Vector2D.hpp"
-#include "Vector3D.hpp"
-#include "RayTracer.hpp"
+#include "../Core/Vector2D.hpp"
+#include "../Core/Vector3D.hpp"
+#include "../Core/RayTracer.hpp"
 
 class Camera {
     public:

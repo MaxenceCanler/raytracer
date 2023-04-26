@@ -7,11 +7,11 @@
 #define WIDTH 3840
 #define HEIGHT 2160
 #include "Vector3D.hpp"
-#include "Camera.hpp"
-#include "Shape.hpp"
+#include "../Camera/Camera.hpp"
+#include "../Primitive/Shape.hpp"
 #include "Scene.hpp"
-#include "DirectionalLight.hpp"
-#include "PointLight.hpp"
+#include "../Lights/DirectionalLight.hpp"
+#include "../Lights/PointLight.hpp"
 #include "Color.hpp"
 #include <SFML/Graphics.hpp>
 

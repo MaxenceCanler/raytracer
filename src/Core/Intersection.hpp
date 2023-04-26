@@ -6,7 +6,7 @@
 #define B_OOP_400_LIL_4_1_BSRAYTRACER_VICTOR_BRAUN_INTERSECTION_HPP
 
 #include "RayTracer.hpp"
-#include "IPrimitives.hpp"
+#include "../Interface/IPrimitives.hpp"
 #include "Vector3D.hpp"
 #include "Color.hpp"
 #include <memory>

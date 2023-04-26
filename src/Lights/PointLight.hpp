@@ -7,9 +7,9 @@
 #ifndef B_OOP_400_LIL_4_1_BSRAYTRACER_VICTOR_BRAUN_POINTLIGHT_HPP
 #define B_OOP_400_LIL_4_1_BSRAYTRACER_VICTOR_BRAUN_POINTLIGHT_HPP
 
-#include "ILight.hpp"
-#include "Vector3D.hpp"
-#include "Color.hpp"
+#include "../Interface/ILight.hpp"
+#include "../Core/Vector3D.hpp"
+#include "../Core/Color.hpp"
 
 class PointLight : public ILight {
 public:

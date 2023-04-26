@@ -10,13 +10,13 @@
     #include <SFML/Graphics.hpp>
     #include <vector>
     #include <memory>
-    #include "ILight.hpp"
+    #include "../Interface/ILight.hpp"
     #include "Vector2D.hpp"
     #include "Vector3D.hpp"
     #include "RayTracer.hpp"
-    #include "Shape.hpp"
-    #include "Camera.hpp"
-    #include "IPrimitives.hpp"
+    #include "../Primitive/Shape.hpp"
+    #include "../Camera/Camera.hpp"
+    #include "../Interface/IPrimitives.hpp"
     #include "Color.hpp"
     #include "Intersection.hpp"
 
