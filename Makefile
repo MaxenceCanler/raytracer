@@ -16,6 +16,7 @@ SRC	=	src/Core/Main.cpp \
 		src/Light/PointLight.cpp \
 		src/Light/DirectionalLight.cpp \
 		src/Primitive/Shape.cpp \
+		src/Parser/ConfigParser.cpp \
 #		src/Core/Material.cpp \
 #		src/Primitive/Cone.cpp \
 
@@ -25,10 +26,14 @@ NAME = 	raytracer
 
 CXXFLAGS = -Wall -Wextra
 
+SFMLFLAGS = -lsfml-graphics -lsfml-window -lsfml-system
+
+LIBCONFIGFLAGS = -lconfig++
+
 all: 	build
 
 build:     $(OBJ)
-	g++ -o $(NAME) $(OBJ) $(CXXFLAGS) -lsfml-graphics -lsfml-window -lsfml-system
+	g++ -o $(NAME) $(OBJ) $(CXXFLAGS) $(SFMLFLAGS) $(LIBCONFIGFLAGS)
 
 %.o: %.cpp
 	g++ $(CXXFLAGS) -c $< -o $@
