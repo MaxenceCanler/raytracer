@@ -1,47 +1,47 @@
 ##
 ## EPITECH PROJECT, 2023
-## Makefile
+## B-OOP-400-LIL-4-1-bsraytracer-victor.braun
 ## File description:
 ## Makefile
 ##
 
-SRC	=	src/Core/Main.cpp \
-		src/Core/Color.cpp \
-		src/Core/Intersection.cpp \
-		src/Core/Scene.cpp \
-		src/Core/Vector3D.cpp \
-		src/Core/Vector2D.cpp \
-		src/Core/RayTracer.cpp \
-		src/Camera/Camera.cpp \
-		src/Light/PointLight.cpp \
-		src/Light/DirectionalLight.cpp \
-		src/Primitive/Shape.cpp \
-		src/Parser/ConfigParser.cpp \
-#		src/Core/Material.cpp \
-#		src/Primitive/Cone.cpp \
+SRC     =	Source/main.cpp	\
+			Source/Color/Color.cpp \
+			Source/Color/PhongColor.cpp \
+			Source/usetools/Vector2D.cpp \
+			Source/usetools/Vector3D.cpp \
+			Source/usetools/Intersection.cpp \
+			Source/usetools/Ray.cpp \
+			Source/usetools/tools.cpp \
+			Source/Scene/Camera.cpp \
+			Source/Scene/Scene.cpp \
+			Source/Primitive/Cone.cpp \
+			Source/Primitive/Shape.cpp \
+			Source/Primitive/Cylinder.cpp \
+			Source/Light/DirectionalLight.cpp \
+			Source/Light/PointLight.cpp \
+			Source/Light/ConeLight.cpp \
 
-OBJ	=	$(SRC:.cpp=.o)
+OBJ     =	$(SRC:.cpp=.o)
 
-NAME = 	raytracer
+NAME    =   bsraytracer
 
-CXXFLAGS = -Wall -Wextra
+LDLIBS = -lsfml-graphics -lsfml-window -lsfml-system -lpthread -ltbb
 
-SFMLFLAGS = -lsfml-graphics -lsfml-window -lsfml-system
+CFLAGS = -g -std=c++20 -Wall -Wextra -Werror
 
-LIBCONFIGFLAGS = -lconfig++
+all:    $(NAME)
 
-all: 	build
+$(NAME):    $(OBJ)
+			g++ -o $(NAME) $(OBJ) $(LDLIBS)
 
-build:     $(OBJ)
-	g++ -o $(NAME) $(OBJ) $(CXXFLAGS) $(SFMLFLAGS) $(LIBCONFIGFLAGS)
+clean :
+	        rm -f $(OBJ)
 
-%.o: %.cpp
-	g++ $(CXXFLAGS) -c $< -o $@
+fclean :	 clean
+			rm -f $(NAME)
 
-clean:
-	rm -f $(OBJ)
+re : 		fclean all
 
-fclean:	clean
-	rm -f $(NAME)
-
-re:	fclean all
+debug:  	$(OBJ)
+			g++ -g -o $(NAME) $(OBJ) $(LDLIBS)
