@@ -18,9 +18,6 @@ Color compute_color(std::vector<std::shared_ptr<IPrimitive>> primitives,
                                          std::vector<std::shared_ptr<ILight>> &lights,
                                         std::vector<Material> materials,
                                         Intersection intersection) {
-    Color diffuseContribution;
-    Color specularContribution;
-    Color combinedLighting;
     Color newColor;
     Color baseColor = materials[primitives[intersection.index]->get_material()]._color;
     for (int i = 0; i < lights.size(); i++) {
@@ -30,12 +27,11 @@ Color compute_color(std::vector<std::shared_ptr<IPrimitive>> primitives,
         if (intersectionShadow.index >= 0 && closestPointToOrigin(lights[i]->get_position(), intersectionShadow.point, tmp) == intersectionShadow.point) {
             newColor += baseColor * lights[i]->get_ambiant_contribution() / 255;
         } else {
-            diffuseContribution = lights[i]->get_diffuse_contribution(tmp, primitives[intersection.index]->get_normal(tmp),
-                                                                      -(lights[i]->get_direction(tmp)));
-            specularContribution = lights[i]->get_specular_contribution(tmp, -(intersection.ray.direction), primitives[intersection.index]->get_normal(tmp),
-                                                                        -(lights[i]->get_direction(tmp)), 10);
-            combinedLighting = lights[i]->get_ambiant_contribution() + diffuseContribution;
-            newColor += baseColor  * combinedLighting / 255 + (specularContribution * materials[primitives[intersection.index]->get_material()].reflectance);
+            newColor += baseColor *
+                    (lights[i]->get_ambiant_contribution() +
+                    lights[i]->get_diffuse_contribution(intersection.point, intersection.normal, -lights[i]->get_direction(intersection.point))) / 255 +
+                    lights[i]->get_specular_contribution(intersection.point, -intersection.ray.direction, intersection.normal, -lights[i]->get_direction(intersection.point), 10) *
+                    materials[primitives[intersection.index]->get_material()].reflectance;
         }
         newColor.clamp();
     }

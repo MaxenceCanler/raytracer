@@ -16,8 +16,8 @@ class DirectionalLight : public ALight {
         }
         virtual Vector3D get_direction(const Vector3D& hit_point) const override;
         virtual Color get_ambiant_contribution() const override {
-                return ambiantColor * ambiantIntensity;
-            }
+            return ambiantColor * ambiantIntensity;
+        }
         virtual Color get_diffuse_contribution(const Vector3D &hit_point, const Vector3D& normal, const Vector3D& lightDirection) const override;
         virtual Color get_specular_contribution(const Vector3D &hit_point, const Vector3D& viewDirection, const Vector3D& normal, const Vector3D& lightDirection, float shininess) const override;
     private:

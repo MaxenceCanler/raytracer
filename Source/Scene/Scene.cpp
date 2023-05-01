@@ -31,14 +31,8 @@ Vector3D random_in_hemisphere(const Vector3D& normal) {
     return sample;
 }
 
-Color Scene::rayGen(int x, int y, int *ray_touches)
+void shadow_count(Ray ray, std::vector<std::shared_ptr<IPrimitive>> primitives, int *ray_touches)
 {
-    Color newColor;
-
-    Vector2D point((2.0f * x) / renderParametre.width - 1.0f, (-2.0f * y) / renderParametre.height + 1.0f);
-    Ray ray = camera.makeRay(point);
-
-    /*SHADOW*/
     Ray rayCopy = ray;
     Intersection intersection1(rayCopy, primitives);
     Vector3D tmp = intersection1.point + (intersection1.normal * 0.0001f);
@@ -48,6 +42,17 @@ Color Scene::rayGen(int x, int y, int *ray_touches)
     if (intersection2.t > 0 && intersection2.t < 2) {
         *ray_touches += 1;
     }
+}
+
+Color Scene::rayGen(int x, int y, int *ray_touches)
+{
+    Color newColor;
+
+    Vector2D point((2.0f * x) / renderParametre.width - 1.0f, (-2.0f * y) / renderParametre.height + 1.0f);
+    Ray ray = camera.makeRay(point);
+
+    /*SHADOW*/
+    shadow_count(ray, primitives, ray_touches);
 
     /*REFLECTION*/
     Ray rayCopy2 = ray;
@@ -76,7 +81,7 @@ Color Scene::rayGen(int x, int y, int *ray_touches)
         multi *= 0.5f;
         Vector3D tmp = intersection.point + (intersection.normal * 0.0001f);
         rayCopy2.origin = vector_to_point(tmp);
-        rayCopy2.direction = reflect(-rayCopy2.direction, intersection.normal + materials[primitives[intersection.index]->get_material()].roughness * random_in_hemisphere(intersection.normal));
+        rayCopy2.direction = reflect(-rayCopy2.direction, intersection.normal + material.roughness * random_in_hemisphere(intersection.normal));
         save_point = rayCopy2.origin;
         precedent = material.reflectance;
     }

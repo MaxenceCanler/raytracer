@@ -76,6 +76,6 @@ int main(int ac, char **av)
 //    scene.add_light(std::make_shared<ConeLight>(Point3D(0.0f, 5.0f, 0.0f), Vector3D(1.0f, -1.0f, 1.0f), 20.0f,  35.0f, Color(255, 255, 255)));
 //    scene.add_light(std::make_shared<ConeLight>(Point3D(-9.8f, 9.8f, 9.8f), Vector3D(1.0f, -1.0f, -1.0f), 200.0f,  10.0f, Color(255, 255, 255)));
     sf::Image image = scene.render();
-    image.saveToFile("image/image4.png");
-    saveToPPM(image, "image/image4.ppm");
+    image.saveToFile("image/image.png");
+    saveToPPM(image, "image/image.ppm");
 }
