@@ -47,8 +47,14 @@ void saveToPPM(const sf::Image &image, const std::string &filename) {
 
 int main(int ac, char **av)
 {
+    if (ac != 2)
+    {
+        std::cerr << "Error: Invalid number of arguments." << std::endl;
+        return 84;
+    }
+
     ConfigParser configParser;
-    if (!configParser.parseFile("Config/config"))
+    if (!configParser.parseFile(av[1]))
     {
         std::cerr << "Error: Unable to open config file." << std::endl;
         return 84;
