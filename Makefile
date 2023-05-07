@@ -21,12 +21,13 @@ SRC     =	Source/main.cpp	\
 			Source/Light/DirectionalLight.cpp \
 			Source/Light/PointLight.cpp \
 			Source/Light/ConeLight.cpp \
+			Source/Parser/ConfigParser.cpp \
 
 OBJ     =	$(SRC:.cpp=.o)
 
 NAME    =   raytracer
 
-LDLIBS = -lsfml-graphics -lsfml-window -lsfml-system -lpthread -ltbb
+LDLIBS = -lsfml-graphics -lsfml-window -lsfml-system -lpthread -ltbb -lconfig++
 
 CFLAGS = -g -std=c++20 -Wall -Wextra -Werror
 

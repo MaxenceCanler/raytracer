@@ -15,5 +15,4 @@ class RenderParametre {
         int samples = 1;
 };
 
-
 #endif //B_OOP_400_LIL_4_1_BSRAYTRACER_VICTOR_BRAUN_RENDERPARAMETRE_HPP
