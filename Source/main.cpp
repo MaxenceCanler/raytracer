@@ -68,9 +68,10 @@ int main(int ac, char **av)
     ConfigParser::Vector target = configParser.getTarget();
     ConfigParser::Vector upguide = configParser.getUpguide();
     double aspectRatio = configParser.getAspectRatio();
+    double fov = configParser.getFov();
 
     Scene scene(RenderParametre(resolution.width, resolution.height, bounceReflections, samples),
-                Camera(Point3D(origin.x, origin.y, origin.z), Point3D(target.x, target.y, target.z), Vector3D(upguide.x, upguide.y, upguide.z), 70, aspectRatio));
+                Camera(Point3D(origin.x, origin.y, origin.z), Point3D(target.x, target.y, target.z), Vector3D(upguide.x, upguide.y, upguide.z), fov, aspectRatio));
 
     std::vector<ConfigParser::Material> materials = configParser.getMaterials();
     for (const auto &materials : materials)

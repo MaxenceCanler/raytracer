@@ -80,6 +80,7 @@ public:
     Vector getTarget() const;
     Vector getUpguide() const;
     double getAspectRatio() const;
+    double getFov() const;
 
     const std::vector<Material> &getMaterials() const;
 
@@ -113,6 +114,7 @@ private:
     Vector _target;
     Vector _upguide;
     double _aspect_ratio;
+    double _fov;
 
     std::vector<Material> _materials;
 

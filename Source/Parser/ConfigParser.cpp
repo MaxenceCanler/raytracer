@@ -87,7 +87,7 @@ void ConfigParser::parseCameraSettings()
     _config.lookupValue("camera.upguide.x", _upguide.x);
     _config.lookupValue("camera.upguide.y", _upguide.y);
     _config.lookupValue("camera.upguide.z", _upguide.z);
-
+    _config.lookupValue("camera.fov", _fov);
 
     _aspect_ratio = static_cast<double>(_resolution.width) / static_cast<double>(_resolution.height);
 }
@@ -234,4 +234,9 @@ std::vector<ConfigParser::PointLight> ConfigParser::getPointLights() const
 std::vector<ConfigParser::DirectionalLight> ConfigParser::getDirectionalLights() const
 {
     return _directionalLights;
+}
+
+double ConfigParser::getFov() const
+{
+    return _fov;
 }
