@@ -57,6 +57,7 @@ public:
         Vector normal;
         int index_material;
     };
+
     struct PointLight
 
     {
@@ -70,6 +71,22 @@ public:
         Vector direction;
         Color color;
         float intensity;
+    };
+
+    struct Cylinder
+    {
+        Vector origin;
+        Vector direction;
+        float radius;
+        int index_material;
+    };
+
+    struct Cone
+    {
+        Vector origin;
+        Vector direction;
+        float angle;
+        int index_material;
     };
 
     Resolution getResolution() const;
@@ -86,6 +103,8 @@ public:
 
     const std::vector<Sphere> &getSpheres() const;
     const std::vector<Plane> &getPlanes() const;
+    const std::vector<Cylinder> &getCylinders() const;
+    const std::vector<Cone> &getCones() const;
 
     std::vector<PointLight> getPointLights() const;
     std::vector<DirectionalLight> getDirectionalLights() const;
@@ -98,6 +117,8 @@ public:
     void parsePrimitive();
     void parseSpheres();
     void parsePlanes();
+    void parseCylinders();
+    void parseCones();
 
     void parseLight();
     void parsePointLights();
@@ -120,6 +141,8 @@ private:
 
     std::vector<Sphere> _spheres;
     std::vector<Plane> _planes;
+    std::vector<Cylinder> _cylinders;
+    std::vector<Cone> _cones;
 
     std::vector<PointLight> _pointLights;
     std::vector<DirectionalLight> _directionalLights;

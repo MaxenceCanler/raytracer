@@ -27,6 +27,8 @@ void ConfigParser::parsePrimitive()
 {
     parseSpheres();
     parsePlanes();
+    parseCylinders();
+    parseCones();
 }
 
 void ConfigParser::parseLight()
@@ -142,6 +144,43 @@ void ConfigParser::parsePlanes()
     }
 }
 
+void ConfigParser::parseCylinders()
+{
+    libconfig::Setting& cylindersSetting = _config.lookup("primitives.cylinders");
+
+    for (int i = 0; i < cylindersSetting.getLength(); ++i)
+    {
+        Cylinder cylinder;
+        cylindersSetting[i]["origin"].lookupValue("x", cylinder.origin.x);
+        cylindersSetting[i]["origin"].lookupValue("y", cylinder.origin.y);
+        cylindersSetting[i]["origin"].lookupValue("z", cylinder.origin.z);
+        cylindersSetting[i]["direction"].lookupValue("x", cylinder.direction.x);
+        cylindersSetting[i]["direction"].lookupValue("y", cylinder.direction.y);
+        cylindersSetting[i]["direction"].lookupValue("z", cylinder.direction.z);
+        cylindersSetting[i].lookupValue("index_material", cylinder.index_material);
+        _cylinders.push_back(cylinder);
+    }
+}
+
+void ConfigParser::parseCones()
+{
+    libconfig::Setting& conesSetting = _config.lookup("primitives.cones");
+
+    for (int i = 0; i < conesSetting.getLength(); ++i)
+    {
+        Cone cone;
+        conesSetting[i]["origin"].lookupValue("x", cone.origin.x);
+        conesSetting[i]["origin"].lookupValue("y", cone.origin.y);
+        conesSetting[i]["origin"].lookupValue("z", cone.origin.z);
+        conesSetting[i]["direction"].lookupValue("x", cone.direction.x);
+        conesSetting[i]["direction"].lookupValue("y", cone.direction.y);
+        conesSetting[i]["direction"].lookupValue("z", cone.direction.z);
+        conesSetting[i].lookupValue("angle", cone.angle);
+        conesSetting[i].lookupValue("index_material", cone.index_material);
+        _cones.push_back(cone);
+    }
+}
+
 void ConfigParser::parsePointLights()
 {
     libconfig::Setting& pointLightsSetting = _config.lookup("lights.point");
@@ -224,6 +263,16 @@ const std::vector<ConfigParser::Sphere> &ConfigParser::getSpheres() const
 const std::vector<ConfigParser::Plane> &ConfigParser::getPlanes() const
 {
     return _planes;
+}
+
+const std::vector<ConfigParser::Cylinder>& ConfigParser::getCylinders() const
+{
+    return _cylinders;
+}
+
+const std::vector<ConfigParser::Cone>& ConfigParser::getCones() const
+{
+    return _cones;
 }
 
 std::vector<ConfigParser::PointLight> ConfigParser::getPointLights() const

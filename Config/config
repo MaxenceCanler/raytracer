@@ -44,8 +44,17 @@ primitives :
         { origin = { x = -10.0; y = 0.0; z = 0.0; }; normal = { x = 1.0; y = 0.0; z = 0.0; }; index_material = 1;} ,
         { origin = { x = 0.0; y = 0.0; z = -10.0; }; normal = { x = 0.0; y = 0.0; z = 1.0; }; index_material = 1;} ,
         { origin = { x = 0.0; y = 0.0; z = 10.0; }; normal = { x = 0.0; y = 0.0; z = -1.0; }; index_material = 1;}
+    );
 
-    ) ;
+    # List of cylinders
+    cylinders = (
+        { origin = { x = 0.0; y = 0.0; z = 10.0; }; direction = { x = 0.0; y = 0.0; z = -1.0; }; radius = 1.0; index_material = 1;}
+    );
+
+    # List of cones
+    cones = (
+        { origin = { x = 4.0; y = 0.0; z = 10.0; }; direction = { x = 0.0; y = 0.0; z = -1.0; }; angle = 70.0 index_material = 1;}
+    );
 };
 
 # Light configuration

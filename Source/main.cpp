@@ -85,6 +85,14 @@ int main(int ac, char **av)
     for (const auto &plane : planes)
         scene.add_primitive(std::make_shared<Plane>(Point3D(plane.origin.x, plane.origin.y, plane.origin.z), Vector3D(plane.normal.x, plane.normal.y, plane.normal.z), plane.index_material));
 
+    std::vector<ConfigParser::Cone> cones = configParser.getCones();
+    for (const auto &cone : cones)
+        scene.add_primitive(std::make_shared<Cone>(Point3D(cone.origin.x, cone.origin.y, cone.origin.z), Vector3D(cone.direction.x, cone.direction.y, cone.direction.z), cone.angle, cone.index_material));
+
+    std::vector<ConfigParser::Cylinder> cylinders = configParser.getCylinders();
+    for (const auto &cylinder : cylinders)
+        scene.add_primitive(std::make_shared<Cylinder>(Point3D(cylinder.origin.x, cylinder.origin.y, cylinder.origin.z), Vector3D(cylinder.direction.x, cylinder.direction.y, cylinder.direction.z), cylinder.radius, cylinder.index_material));
+
     std::vector<ConfigParser::PointLight> pointLights = configParser.getPointLights();
     for (const auto &pointLight : pointLights)
         scene.add_light(std::make_shared<PointLight>(Point3D(pointLight.position.x, pointLight.position.y, pointLight.position.z), Color(pointLight.color.r, pointLight.color.g, pointLight.color.b), pointLight.intensity));
@@ -92,6 +100,7 @@ int main(int ac, char **av)
     std::vector<ConfigParser::DirectionalLight> directionalLights = configParser.getDirectionalLights();
     for (const auto &directionalLight : directionalLights)
         scene.add_light(std::make_shared<DirectionalLight>(Vector3D(directionalLight.direction.x, directionalLight.direction.y, directionalLight.direction.z), Color(directionalLight.color.r, directionalLight.color.g, directionalLight.color.b), directionalLight.intensity));
+
     sf::Image image;
     if (scene.mode == 0) {
         image = scene.render_must();
