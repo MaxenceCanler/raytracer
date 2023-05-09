@@ -9,21 +9,25 @@
 
 class Cylinder : public IPrimitive {
 public:
-    Cylinder(const Point3D& center, const Vector3D& axis, float radius, float height, const int index_material);
+    Cylinder(const Point3D& origin, const Vector3D& axis, float radius, int material)
+            : origin_(origin), axis_(axis.normalized()), radius_(radius), material_(material) {}
 
-    bool hits(Ray ray) const override;
-    float get_hits_distance(Ray ray) const override;
-    Point3D get_hits_point(Ray ray) const override;
+    virtual ~Cylinder() = default;
 
-    int get_material() const override;
-    Vector3D get_normal(Point3D& intersection_point) const override;
+    virtual bool hits(Ray ray) const override;
+    virtual float get_hits_distance(Ray ray) const override;
+    virtual Point3D get_hits_point(Ray ray) const override;
+
+    virtual Vector3D get_normal(Point3D& intersection_point) const override;
+    virtual int get_material() const override;
 
 private:
-    Point3D _center;
-    float _radius;
-    float _height;
-    Vector3D _axis;
-    int _index_material;
+    Point3D origin_;
+    Vector3D axis_;
+    float radius_;
+    int material_;
+
+    bool intersect(const Ray& ray, float& distance) const;
 };
 
 

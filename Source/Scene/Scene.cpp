@@ -88,7 +88,31 @@ Color Scene::rayGen(int x, int y, int *ray_touches)
     return newColor;
 }
 
-sf::Image Scene::render()
+sf::Image Scene::render_must() {
+    sf::Uint8* pixels = new sf::Uint8[renderParametre.width * renderParametre.height * 4];
+    sf::Image image;
+    image.create(renderParametre.width, renderParametre.height, pixels);
+
+    Color newColor;
+    for (int x = 0; x < renderParametre.width; ++x)
+    {
+        for (int y = 0; y < renderParametre.height; ++y)
+        {
+            Vector2D point((2.0f * x) / renderParametre.width - 1.0f, (-2.0f * y) / renderParametre.height + 1.0f);
+            Ray ray = camera.makeRay(point);
+            Intersection intersection(ray, primitives);
+            if (intersection.index >= 0)
+                newColor = compute_color(primitives, lights, materials, intersection);
+            else
+                newColor = Color(135, 206, 235);
+            image.setPixel(x, y, sf::Color(newColor.r, newColor.g, newColor.b, 255));
+        }
+    }
+    return image;
+}
+
+
+sf::Image Scene::render_could()
 {
     sf::Uint8* pixels = new sf::Uint8[renderParametre.width * renderParametre.height * 4];
     sf::Image image;

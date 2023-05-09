@@ -92,8 +92,13 @@ int main(int ac, char **av)
     std::vector<ConfigParser::DirectionalLight> directionalLights = configParser.getDirectionalLights();
     for (const auto &directionalLight : directionalLights)
         scene.add_light(std::make_shared<DirectionalLight>(Vector3D(directionalLight.direction.x, directionalLight.direction.y, directionalLight.direction.z), Color(directionalLight.color.r, directionalLight.color.g, directionalLight.color.b), directionalLight.intensity));
-
-    sf::Image image = scene.render();
+    sf::Image image;
+    if (scene.mode == 0) {
+        image = scene.render_must();
+    }
+    else {
+        image = scene.render_could();
+    }
     image.saveToFile("image/test.png");
     saveToPPM(image, "image/test.ppm");
 }

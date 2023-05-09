@@ -30,12 +30,13 @@ class Scene {
 public:
     RenderParametre renderParametre;
     Camera camera;
+    int mode;
 
     std::vector<Material> materials;
     std::vector<std::shared_ptr<IPrimitive>> primitives;
     std::vector<std::shared_ptr<ILight>> lights;
 
-    Scene(RenderParametre renderParametre, Camera camera_) : renderParametre(renderParametre), camera(camera_) {
+    Scene(RenderParametre renderParametre, Camera camera_) : renderParametre(renderParametre), camera(camera_), mode(1) {
 
     }
     ~Scene() = default;
@@ -54,7 +55,8 @@ public:
         lights.push_back((light));
     }
 
-    sf::Image render();
+    sf::Image render_must();
+    sf::Image render_could();
 };
 
 #endif /* !SCENE_HPP_ */
