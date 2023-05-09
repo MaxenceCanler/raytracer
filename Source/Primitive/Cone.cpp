@@ -42,7 +42,6 @@ int Cone::get_material() const {
 }
 
 bool Cone::intersect(const Ray& ray, float& distance) const {
-    // Intersection logic for infinite cone
     float cos_angle_squared = cos(angle_) * cos(angle_);
     Vector3D v = ray.origin - apex_;
     float v_dot_axis = dot(v, axis_);
