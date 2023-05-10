@@ -89,6 +89,7 @@ public:
         int index_material;
     };
 
+    int getMode() const;
     Resolution getResolution() const;
     int getBouncesReflection() const;
     int getSamples() const;
@@ -127,6 +128,7 @@ public:
 private:
     libconfig::Config _config;
 
+    int _mode;
     Resolution _resolution;
     int _bounces_reflection;
     int _samples;

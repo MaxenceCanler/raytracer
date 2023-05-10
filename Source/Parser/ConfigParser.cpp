@@ -6,6 +6,7 @@
 
 ConfigParser::ConfigParser()
         : _resolution({0, 0}),
+          _mode(0),
           _bounces_reflection(0),
           _samples(0),
           _origin({0.0, 0.0, 0.0}),
@@ -68,7 +69,7 @@ void ConfigParser::parseRenderSettings()
 {
     _config.lookupValue("render.resolution.width", _resolution.width);
     _config.lookupValue("render.resolution.height", _resolution.height);
-
+    _config.lookupValue("render.mode", _mode);
     _config.lookupValue("render.bounces_reflection", _bounces_reflection);
     _config.lookupValue("render.samples", _samples);
 }
@@ -213,6 +214,11 @@ void ConfigParser::parseDirectionalLights()
         directionalLightsSetting[i].lookupValue("intensity", directionalLight.intensity);
         _directionalLights.push_back(directionalLight);
     }
+}
+
+int ConfigParser::getMode() const
+{
+    return _mode;
 }
 
 ConfigParser::Resolution ConfigParser::getResolution() const

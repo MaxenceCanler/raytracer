@@ -36,7 +36,7 @@ public:
     std::vector<std::shared_ptr<IPrimitive>> primitives;
     std::vector<std::shared_ptr<ILight>> lights;
 
-    Scene(RenderParametre renderParametre, Camera camera_) : renderParametre(renderParametre), camera(camera_), mode(1) {
+    Scene(RenderParametre renderParametre, Camera camera_, int mode_) : renderParametre(renderParametre), camera(camera_), mode(mode_) {
 
     }
     ~Scene() = default;
